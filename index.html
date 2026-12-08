@@ -95,10 +95,6 @@ nav.links a:hover{background:var(--cream2);color:var(--orange-d)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-14px) rotate(1.4deg)}}
 .stage-shadow{position:absolute;bottom:14px;left:50%;width:230px;height:26px;border-radius:50%;
  background:radial-gradient(ellipse,rgba(90,55,10,.35),transparent 70%);transform:translateX(-50%);z-index:1}
-.speech{position:absolute;z-index:5;top:2%;right:0;background:#fff;border:2.5px solid var(--ink);border-radius:18px;
- padding:9px 16px;font-family:"Fredoka";font-weight:600;font-size:18px;transform:rotate(3deg);box-shadow:3px 4px 0 rgba(23,21,18,.9);max-width:210px;text-align:center}
-.speech::after{content:"";position:absolute;left:26px;bottom:-11px;width:16px;height:16px;background:#fff;
- border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(48deg) skew(12deg,12deg)}
 .doodle{position:absolute;z-index:2;pointer-events:none;animation:floaty 4s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-13px) rotate(calc(var(--r,0deg) + 7deg))}}
 .letter{font-family:"Fredoka";font-weight:700;border:2.5px solid var(--ink);border-radius:12px;width:46px;height:46px;
@@ -257,7 +253,6 @@ nav.links a:hover{background:var(--cream2);color:var(--orange-d)}
       </div>
     </div>
     <div class="stage" id="stage">
-      <div class="speech" id="speech">Hi! We're the SPD Buddies!</div>
       <span class="doodle letter" style="--r:-9deg;left:2%;top:16%;background:var(--yellow);animation-delay:.2s">A</span>
       <span class="doodle letter" style="--r:8deg;left:9%;bottom:24%;background:#BFE3F5;animation-delay:1.1s">B</span>
       <span class="doodle letter" style="--r:-6deg;right:3%;bottom:34%;background:#C6E8CE;animation-delay:.6s">3</span>
@@ -416,7 +411,6 @@ footer a:hover{color:var(--orange2)}
  .stage{min-height:0;margin-top:14px;padding-bottom:30px}
  .hero-pair .pair-boy{width:min(210px,42vw)}
  .hero-pair .pair-girl{width:min(194px,39vw)}
- .speech{right:1%}
  .tap-hint{bottom:-14px}
  .hero{padding-top:26px}
  .finder-row{grid-template-columns:1fr}
@@ -444,7 +438,6 @@ footer a:hover{color:var(--orange2)}
  .trust{gap:8px 18px;margin-top:24px}
  .hero-pair .pair-boy{width:min(180px,42vw)}
  .hero-pair .pair-girl{width:min(166px,39vw)}
- .speech{font-size:15.5px;max-width:158px;padding:8px 12px;top:0}
  .letter{width:40px;height:40px;font-size:21px;border-radius:10px}
  .tap-hint{bottom:-12px;right:4%}
  .finder,.enquiry,.quiz{padding:20px 16px}
@@ -512,10 +505,9 @@ footer a:hover{color:var(--orange2)}
  .hero-note{display:none}
  .trust{gap:6px 16px;margin:14px 0 2px;padding-top:10px}
  .trust div{font-size:13px}
- .stage{margin-top:6px;padding-top:42px;padding-bottom:18px}
+ .stage{margin-top:6px;padding-top:8px;padding-bottom:18px}
  .hero-pair .pair-boy{width:min(128px,35vw)}
  .hero-pair .pair-girl{width:min(118px,32vw);margin-left:-12px}
- .speech{font-size:14px;max-width:140px;top:0;right:2%}
  .tap-hint{font-size:18px;bottom:-12px}
  .letter{width:34px;height:34px;font-size:18px}
  /* finder compact */
@@ -892,12 +884,10 @@ el("navLinks").addEventListener("click",function(e){
  if(e.target.tagName==="A"){el("navLinks").classList.remove("open");el("burger").textContent="☰";}
 });
 
-/* hero mascot: tap = confetti + new line (mascots stay still) */
-var LINES=["Hi! We're the SPD Buddies!","Thumbs up for reading!","Books are our superpower!","Nursery to Class 12!","Let's read together!","Wheee! Learning is fun!"];
-var lineIdx=0, COLORS=["#E85D1F","#FFC93C","#4CAF6D","#4EA8DE","#FF6B2C"];
+/* hero mascot: tap = confetti (mascots stay still) */
+var COLORS=["#E85D1F","#FFC93C","#4CAF6D","#4EA8DE","#FF6B2C"];
 el("heroMascot").addEventListener("click",function(){
  var btn=this;
- lineIdx=(lineIdx+1)%LINES.length;el("speech").textContent=LINES[lineIdx];
  var stage=el("stage"),r=btn.getBoundingClientRect(),sr=stage.getBoundingClientRect();
  for(var i=0;i<26;i++){
   var c=document.createElement("span");c.className="confetti-bit";
