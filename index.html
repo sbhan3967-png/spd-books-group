@@ -434,7 +434,9 @@ footer a:hover{color:var(--orange2)}
  nav.links .btn{justify-content:center;margin-top:8px}
  .hero-grid,.schools-grid,.fun-grid,.about-grid{grid-template-columns:1fr}
  .hero-grid{gap:8px}
- .stage{min-height:0;margin-top:14px;padding-bottom:30px}
+ /* Mobile: mascots on top, headline block below them */
+ .hero-grid .stage{order:-1}
+ .stage{min-height:0;margin:0 0 22px;padding-bottom:30px}
  .hero-pair .pair-boy{width:min(210px,42vw)}
  .hero-pair .pair-girl{width:min(194px,39vw)}
  .tap-hint{bottom:-14px}
